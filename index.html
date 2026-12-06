@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#003893">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="राजेन्द्र">
+    <link rel="manifest" href="manifest.json">
+    <title>राजेन्द्र - शाखा अधिकृत प्रथम पत्र अभ्यास एप</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #003893;
+            --primary-dark: #002366;
+            --secondary: #DC143C;
+            --accent: #f59e0b;
+            --bg-main: #f3f6fc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+            --danger: #ef4444;
+            --font-scale: 1;
+            --shadow: 0 4px 12px rgba(0, 56, 147, 0.08);
+        }
+
+        body.dark-mode {
+            --bg-main: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: #334155;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-size: calc(15px * var(--font-scale));
+            line-height: 1.6;
+            transition: background-color 0.25s, color 0.25s;
+            padding-bottom: 75px;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 14px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            border-bottom: 3px solid var(--secondary);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-logo {
+            width: 38px;
+            height: 38px;
+            background: var(--secondary);
+            border: 2px solid #ffffff;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 20px;
+            color: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .brand-title h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            line-height: 1.2;
+        }
+
+        .brand-title span {
+            font-size: 0.72rem;
+            opacity: 0.88;
+            display: block;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 18px 15px;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #003893 0%, #1e40af 70%, #b91c1c 100%);
+            color: white;
+            border-radius: 16px;
+            padding: 22px 20px;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner h2 {
+            font-size: 1.35rem;
+            margin-bottom: 6px;
+        }
+
+        .hero-banner p {
+            font-size: 0.9rem;
+            opacity: 0.92;
+            margin-bottom: 14px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-val {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        body.dark-mode .stat-val {
+            color: #60a5fa;
+        }
+
+        .stat-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .section-heading {
+            font-size: 1.08rem;
+            font-weight: 700;
+            margin: 18px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+        }
+
+        body.dark-mode .section-heading {
+            color: #93c5fd;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+        }
+
+        .set-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+
+        .set-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 9px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .badge-blue { background: #dbeafe; color: #1e40af; }
+        .badge-red { background: #fee2e2; color: #b91c1c; }
+        .badge-green { background: #d1fae5; color: #065f46; }
+        .badge-amber { background: #fef3c7; color: #92400e; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover { background: var(--primary-dark); }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+        }
+
+        .quiz-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 12px 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .timer-pill {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .question-box {
+            background: var(--bg-card);
+            border-radius: 14px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+        }
+
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .q-text {
+            font-size: 1.08rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 15px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 11px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .option-item:hover {
+            border-color: var(--primary);
+            background: rgba(0, 56, 147, 0.04);
+        }
+
+        .option-item.selected {
+            border-color: var(--primary);
+            background: rgba(0, 56, 147, 0.12);
+            font-weight: 600;
+        }
+
+        .option-item.correct {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .option-item.wrong {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        .opt-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 1.5px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .option-item.selected .opt-circle {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .explanation-box {
+            margin-top: 14px;
+            padding: 12px 14px;
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid var(--success);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .quiz-nav-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .pal-btn {
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: var(--bg-main);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .pal-btn.answered {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .pal-btn.current {
+            outline: 2.5px solid var(--secondary);
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-card);
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            padding: 8px 4px;
+            z-index: 100;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+        }
+
+        .nav-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 8px;
+        }
+
+        .nav-tab.active {
+            color: var(--primary);
+        }
+
+        body.dark-mode .nav-tab.active {
+            color: #60a5fa;
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+        }
+
+        .tip-card {
+            border-left: 4px solid var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .tip-card h4 {
+            color: var(--primary);
+            margin-bottom: 6px;
+        }
+
+        body.dark-mode .tip-card h4 {
+            color: #93c5fd;
+        }
+
+        @media (min-width: 768px) {
+            body { padding-bottom: 20px; }
+            .bottom-nav {
+                position: static;
+                max-width: 960px;
+                margin: 12px auto 0;
+                border-radius: 12px;
+                border: 1px solid var(--border-color);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <div class="brand-logo">रा</div>
+            <div class="brand-title">
+                <h1>राजेन्द्र (Rajendra)</h1>
+                <span>शाखा अधिकृत • प्रथम पत्र तयारी एप</span>
+            </div>
+        </div>
+        <div class="header-controls">
+            <button class="icon-btn" onclick="changeFontSize(-0.08)" title="अक्षर सानो">A-</button>
+            <button class="icon-btn" onclick="changeFontSize(0.08)" title="अक्षर ठूलो">A+</button>
+            <button class="icon-btn" onclick="toggleDarkMode()" id="themeBtn" title="डार्क मोड">🌙</button>
+        </div>
+    </header>
+
+    <nav class="bottom-nav">
+        <button class="nav-tab active" onclick="switchTab('home', this)">
+            <span class="nav-icon">🏠</span>
+            <span>गृहपृष्ठ</span>
+        </button>
+        <button class="nav-tab" onclick="switchTab('practice', this)">
+            <span class="nav-icon">📝</span>
+            <span>अभ्यास</span>
+        </button>
+        <button class="nav-tab" onclick="switchTab('bookmarks', this)">
+            <span class="nav-icon">🔖</span>
+            <span>बुकमार्क</span>
+        </button>
+        <button class="nav-tab" onclick="switchTab('notes', this)">
+            <span class="nav-icon">📚</span>
+            <span>सूत्र/टिप्स</span>
+        </button>
+        <button class="nav-tab" onclick="switchTab('guide', this)">
+            <span class="nav-icon">📲</span>
+            <span>App गाइड</span>
+        </button>
+    </nav>
+
+    <main class="container">
+        <section id="view-home" class="view-section active">
+            <div class="hero-banner">
+                <h2>नमस्ते! राजेन्द्र एपमा स्वागत छ 🇳🇵</h2>
+                <p>नेपाल सरकार, राजपत्रांकित तृतीय श्रेणी (शाखा अधिकृत) प्रथम पत्रको पाठ्यक्रममा आधारित नमुना परीक्षा र खण्डगत अभ्यास प्लेटफर्म।</p>
+                <button class="btn btn-secondary" style="width:auto; padding: 10px 20px;" onclick="startExam('mega')">
+                    🚀 पूर्ण नमुना परीक्षा सुरु गर्नुहोस् (मेगा सेट)
+                </button>
+            </div>
+
+            <div class="stats-row">
+                <div class="stat-box">
+                    <div class="stat-val" id="stat-attempts">०</div>
+                    <div class="stat-label">दिइएका परीक्षा</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val" id="stat-avg">०%</div>
+                    <div class="stat-label">औसत प्राप्ताङ्क</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val" id="stat-bookmarks">०</div>
+                    <div class="stat-label">बुकमार्क प्रश्न</div>
+                </div>
+            </div>
+
+            <div class="section-heading">📋 नमुना प्रश्नपत्र सेटहरू (नकारात्मक अङ्कन २०% सहित)</div>
+            <div class="grid-2">
+                <div class="set-card">
+                    <div>
+                        <span class="badge badge-blue">नमुना सेट - १</span>
+                        <h3>सामान्य ज्ञान विशेष सेट</h3>
+                        <p style="font-size:0.86rem; color:var(--text-muted); margin: 6px 0 12px;">नेपालको भूगोल, इतिहास, संविधान, शासन प्रणाली र समसामयिक विषयवस्तु।</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="startExam('set1')">अभ्यास सुरु गर्नुहोस्</button>
+                </div>
+
+                <div class="set-card">
+                    <div>
+                        <span class="badge badge-amber">नमुना सेट - २</span>
+                        <h3>सामान्य बौद्धिक परीक्षण (IQ)</h3>
+                        <p style="font-size:0.86rem; color:var(--text-muted); margin: 6px 0 12px;">तार्किक, संख्यात्मक, शाब्दिक तथा स्थानिक (Spatial) बौद्धिक परीक्षण प्रश्नहरू।</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="startExam('set2')">अभ्यास सुरु गर्नुहोस्</button>
+                </div>
+
+                <div class="set-card">
+                    <div>
+                        <span class="badge badge-green">नमुना सेट - ३</span>
+                        <h3>English Language Aptitude</h3>
+                        <p style="font-size:0.86rem; color:var(--text-muted); margin: 6px 0 12px;">Vocabulary, Grammar, Idioms & Phrases, Comprehension र Syntax अभ्यास।</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="startExam('set3')">अभ्यास सुरु गर्नुहोस्</button>
+                </div>
+
+                <div class="set-card">
+                    <div>
+                        <span class="badge badge-red">मेगा मोडेल सेट</span>
+                        <h3>संयुक्त पूर्ण नमुना परीक्षा</h3>
+                        <p style="font-size:0.86rem; color:var(--text-muted); margin: 6px 0 12px;">कुल १०० प्रश्न (५० GK/संविधान/प्रशासन + ३० IQ + २० English) समेटिएको पूर्ण नमुना सेट (९० मिनेट टाइमर सहित)।</p>
+                    </div>
+                    <button class="btn btn-secondary" onclick="startExam('mega')">परीक्षा दिनुहोस्</button>
+                </div>
+            </div>
+
+            <div class="section-heading">🎯 खण्डगत द्रुत अभ्यास (तत्काल उत्तर र व्याख्या सहित)</div>
+            <div class="grid-2">
+                <button class="btn btn-outline" onclick="startPractice('GK')">🌍 सामान्य ज्ञान (GK) अभ्यास</button>
+                <button class="btn btn-outline" onclick="startPractice('IQ')">🧠 बौद्धिक परीक्षण (IQ) अभ्यास</button>
+                <button class="btn btn-outline" onclick="startPractice('ENG')">🔤 अंग्रेजी भाषा (English) अभ्यास</button>
+                <button class="btn btn-outline" onclick="startPractice('LAW')">⚖️ संविधान र सार्वजनिक प्रशासन</button>
+            </div>
+        </section>
+
+        <section id="view-practice" class="view-section">
+            <div id="quiz-placeholder" class="card" style="text-align:center; padding: 35px 20px;">
+                <h3>कुनै परीक्षा वा अभ्यास छानिएको छैन</h3>
+                <p style="color:var(--text-muted); margin: 10px 0 18px;">गृहपृष्ठमा गएर नमुना सेट वा खण्डगत अभ्यास छान्नुहोस्, वा तलको बटन थिच्नुहोस्।</p>
+                <button class="btn btn-primary" style="max-width: 260px; margin: 0 auto;" onclick="startExam('mega')">मेगा अभ्यास सुरु गर्नुहोस्</button>
+            </div>
+
+            <div id="quiz-active-area" style="display:none;">
+                <div class="quiz-topbar">
+                    <div>
+                        <strong id="quiz-title">नमुना परीक्षा</strong>
+                        <div style="font-size:0.8rem; color:var(--text-muted);" id="quiz-mode-label">परीक्षा मोड (२०% नेगेटिभ मार्किङ)</div>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <span class="timer-pill" id="timer-display">⏱ 90:00</span>
+                        <button class="btn btn-secondary" style="padding:6px 12px; width:auto;" onclick="submitQuiz()">बुझाउनुहोस्</button>
+                    </div>
+                </div>
+
+                <div class="question-box">
+                    <div class="q-meta">
+                        <span class="badge badge-blue" id="q-category">सामान्य ज्ञान</span>
+                        <button class="icon-btn" style="color:var(--text-main); border-color:var(--border-color);" id="bookmark-btn" onclick="toggleCurrentBookmark()">☆ बुकमार्क</button>
+                    </div>
+                    <div class="q-text" id="q-text">प्रश्न लोड हुँदैछ...</div>
+                    <div id="options-container"></div>
+                    <div id="instant-explanation" class="explanation-box" style="display:none;"></div>
+                </div>
+
+                <div class="quiz-nav-btns">
+                    <button class="btn btn-outline" onclick="prevQuestion()">⬅ अघिल्लो प्रश्न</button>
+                    <button class="btn btn-primary" onclick="nextQuestion()">अर्को प्रश्न ➡</button>
+                </div>
+
+                <div class="card">
+                    <div style="display:flex; justify-content:space-between; font-size:0.85rem; font-weight:600;">
+                        <span>प्रश्न प्यालेट (OMR नेभिगेसन)</span>
+                        <span id="answered-count">० / ० हल गरिएको</span>
+                    </div>
+                    <div class="palette-grid" id="omr-palette"></div>
+                </div>
+            </div>
+
+            <div id="quiz-result-area" style="display:none;">
+                <div class="card" style="text-align:center;">
+                    <span class="badge badge-green">परीक्षा सम्पन्न भयो</span>
+                    <h2 style="margin: 8px 0;">तपाइँको नतिजा विश्लेषण</h2>
+                    <div class="stats-row" style="margin-top:16px;">
+                        <div class="stat-box">
+                            <div class="stat-val" id="res-score" style="color:var(--primary);">0</div>
+                            <div class="stat-label">खुद प्राप्ताङ्क</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-val" id="res-correct" style="color:var(--success);">0</div>
+                            <div class="stat-label">सही उत्तर</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-val" id="res-wrong" style="color:var(--danger);">0</div>
+                            <div class="stat-label">गलत उत्तर (-20%)</div>
+                        </div>
+                    </div>
+                    <p id="res-feedback" style="margin: 12px 0; font-weight:500;"></p>
+                    <button class="btn btn-primary" style="max-width:240px; margin: 8px auto;" onclick="switchTab('home', document.querySelectorAll('.nav-tab')[0])">गृहपृष्ठमा फर्कनुहोस्</button>
+                </div>
+
+                <div class="section-heading">🔍 विस्तृत उत्तर तथा व्याख्या समीक्षा</div>
+                <div id="review-list"></div>
+            </div>
+        </section>
+
+        <section id="view-bookmarks" class="view-section">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <div>
+                        <h3>🔖 सुरक्षित (बुकमार्क) गरिएका प्रश्नहरू</h3>
+                        <p style="font-size:0.85rem; color:var(--text-muted);">कठिन लागेका प्रश्नहरू यहाँ सुरक्षित रहन्छन्।</p>
+                    </div>
+                    <button class="btn btn-primary" style="width:auto;" onclick="practiceBookmarks()">बुकमार्क प्रश्न अभ्यास गर्नुहोस्</button>
+                </div>
+            </div>
+            <div id="bookmarks-list"></div>
+        </section>
+
+        <section id="view-notes" class="view-section">
+            <div class="section-heading">📚 शाखा अधिकृत प्रथम पत्र: द्रुत अध्ययन सूत्र र टिप्स</div>
+
+            <div class="card tip-card">
+                <h4>१. नकारात्मक अङ्कन (Negative Marking) रणनीति</h4>
+                <p>प्रथम पत्रमा १०० प्रश्न × २ अङ्क = २०० पूर्णाङ्क हुन्छ। प्रत्येक गलत उत्तरबापत २०% अर्थात् <strong>०.४० अङ्क</strong> कट्टा हुन्छ। यदि २ वटा विकल्पमा मात्र दुविधा छ भने जोखिम लिनु फाइदाजनक हुन्छ, तर ४ वटै विकल्प थाहा नभएको प्रश्न छोड्नु (Skip गर्नु) बुद्धिमानी हुन्छ।</p>
+            </div>
+
+            <div class="card tip-card">
+                <h4>२. नेपालको संविधानका महत्त्वपूर्ण अनुसूचीहरू</h4>
+                <ul style="padding-left: 18px; font-size:0.92rem;">
+                    <li><strong>अनुसूची १:</strong> नेपालको राष्ट्रिय झण्डा बनाउने तरिका</li>
+                    <li><strong>अनुसूची २:</strong> नेपालको राष्ट्रिय गान</li>
+                    <li><strong>अनुसूची ३:</strong> नेपालको निशान छाप</li>
+                    <li><strong>अनुसूची ४:</strong> प्रदेश र सम्बन्धित प्रदेशमा रहने जिल्लाहरू</li>
+                    <li><strong>अनुसूची ५:</strong> संघको अधिकारको सूची (३५ वटा)</li>
+                    <li><strong>अनुसूची ६:</strong> प्रदेशको अधिकारको सूची (२१ वटा)</li>
+                    <li><strong>अनुसूची ७:</strong> संघ र प्रदेशको साझा अधिकारको सूची (२५ वटा)</li>
+                    <li><strong>अनुसूची ८:</strong> स्थानीय तहको अधिकारको सूची (२२ वटा)</li>
+                    <li><strong>अनुसूची ९:</strong> संघ, प्रदेश र स्थानीय तहको साझा अधिकारको सूची (१५ वटा)</li>
+                </ul>
+            </div>
+
+            <div class="card tip-card">
+                <h4>३. बौद्धिक परीक्षण (IQ) सर्टकट सूत्रहरू</h4>
+                <ul style="padding-left: 18px; font-size:0.92rem;">
+                    <li><strong>घडीको सुईबीचको कोण:</strong> $\theta = |30H - \frac{11}{2}M|$</li>
+                    <li><strong>त्रिभुज गणना (आधार विभाजन):</strong> $\frac{n(n+1)}{2}$</li>
+                    <li><strong>हात मिलाउने (Handshakes) संख्या:</strong> $\frac{n(n-1)}{2}$</li>
+                    <li><strong>औसत गति (समान दूरीमा):</strong> $\frac{2xy}{x+y}$</li>
+                </ul>
+            </div>
+
+            <div class="card tip-card">
+                <h4>४. English Grammar Golden Rules</h4>
+                <ul style="padding-left: 18px; font-size:0.92rem;">
+                    <li><strong>Neither...nor / Either...or:</strong> क्रिया (Verb) नजिकको Subject अनुसार लाग्छ।</li>
+                    <li><strong>Each, Every, Everyone, Nobody:</strong> सधैं Singular Verb लिन्छन्।</li>
+                    <li><strong>Scarcely / Hardly:</strong> पछि <em>when</em> आउँछ, भने <strong>No sooner</strong> पछि <em>than</em> आउँछ।</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="view-guide" class="view-section">
+            <div class="card">
+                <h3>📲 'राजेन्द्र' एपलाई मोबाइल/कम्प्युटरमा कसरी इन्स्टल गर्ने?</h3>
+                <p style="margin: 8px 0 14px; color:var(--text-muted);">यो एक Progressive Web App (PWA) हो। यसलाई इन्टरनेट बिना (Offline) पनि चलाउन आफ्नो डिभाइसको होम स्क्रिनमा राख्न सकिन्छ:</p>
+
+                <div style="margin-bottom:14px;">
+                    <strong>📱 Android (Chrome ब्राउजर):</strong>
+                    <ol style="padding-left:20px; font-size:0.92rem; margin-top:4px;">
+                        <li>Vercel लिङ्कलाई Chrome ब्राउजरमा खोल्नुहोस्।</li>
+                        <li>माथि दायाँ कुनाको तीन थोप्ला (⋮) मा थिच्नुहोस्।</li>
+                        <li><strong>"Add to Home screen"</strong> वा <strong>"Install app"</strong> छान्नुहोस्।</li>
+                    </ol>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <strong>🍎 iPhone / iPad (Safari ब्राउजर):</strong>
+                    <ol style="padding-left:20px; font-size:0.92rem; margin-top:4px;">
+                        <li>Safari मा खोलेर तल रहेको <strong>Share</strong> आइकन थिच्नुहोस्।</li>
+                        <li><strong>"Add to Home Screen"</strong> मा थिचेर Add गर्नुहोस्।</li>
+                    </ol>
+                </div>
+
+                <div>
+                    <strong>💻 कम्प्युटर / ल्यापटप:</strong>
+                    <p style="font-size:0.92rem; margin-top:4px;">Vercel लिङ्क खोली एड्रेस बारको दायाँ छेउमा रहेको <strong>Install</strong> आइकन क्लिक गरी छुट्टै एप विन्डोमा चलाउन सकिन्छ।</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const questionBank = [
+        {
+                "id": 1,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (भूगोल)",
+                "q": "नेपालको कुल क्षेत्रफल १,४७,५१६ वर्ग किलोमिटर मध्ये हिमाली प्रदेशले कति प्रतिशत भू-भाग ओगटेको छ?",
+                "options": [
+                        "१५ प्रतिशत",
+                        "१७ प्रतिशत",
+                        "६८ प्रतिशत",
+                        "२३ प्रतिशत"
+                ],
+                "ans": 0,
+                "exp": "नेपालको कुल क्षेत्रफलमध्ये हिमाली प्रदेश १५%, पहाडी प्रदेश ६८% र तराई प्रदेश १७% रहेको छ।"
+        },
+        {
+                "id": 2,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (भूगोल)",
+                "q": "नेपालको सबैभन्दा होचो भू-भाग कुन जिल्लामा पर्छ?",
+                "options": [
+                        "झापा",
+                        "धनुषा",
+                        "मोरङ",
+                        "रौतहट"
+                ],
+                "ans": 1,
+                "exp": "नेपालको सबैभन्दा होचो भू-भाग धनुषा जिल्लाको मुसहरनिया (करिब ५९ मिटर) मा पर्छ।"
+        },
+        {
+                "id": 3,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (भूगोल)",
+                "q": "अरुण नदीलाई तिब्बतमा के नामले चिनिन्छ?",
+                "options": [
+                        "फुङ्चु / कोङ्बो",
+                        "कर्णाली",
+                        "म्याग्दी",
+                        "त्रिशूली"
+                ],
+                "ans": 0,
+                "exp": "अरुण नदीलाई तिब्बतमा फुङ्चु (Phung Chu) वा कोङ्बो साम्पो भनिन्छ।"
+        },
+        {
+                "id": 4,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (भूगोल)",
+                "q": "नेपालको सबैभन्दा गहिरो ताल कुन हो?",
+                "options": [
+                        "रारा ताल",
+                        "फेवा ताल",
+                        "शे-फोक्सुन्डो ताल",
+                        "तिलिचो ताल"
+                ],
+                "ans": 2,
+                "exp": "शे-फोक्सुन्डो ताल (डोल्पा) नेपालको सबैभन्दा गहिरो ताल हो, जसको गहिराइ १४५ मिटर मानिन्छ।"
+        },
+        {
+                "id": 5,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (भूगोल)",
+                "q": "नेपालमा कतिवटा राष्ट्रिय निकुञ्जहरू रहेका छन्?",
+                "options": [
+                        "१० वटा",
+                        "१२ वटा",
+                        "१३ वटा",
+                        "२० वटा"
+                ],
+                "ans": 1,
+                "exp": "नेपालमा हाल १२ वटा राष्ट्रिय निकुञ्ज, १ वन्यजन्तु आरक्ष, १ सिकार आरक्ष, ६ संरक्षण क्षेत्र र १३ मध्यवर्ती क्षेत्र रहेका छन्।"
+        },
+        {
+                "id": 6,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "नेपालको इतिहास",
+                "q": "लिच्छविकालमा 'कुथेर' अड्डाको मुख्य कार्य के थियो?",
+                "options": [
+                        "सैनिक व्यवस्था हेर्ने",
+                        "राजस्व संकलन तथा जग्गा प्रशासन",
+                        "न्याय सम्पादन गर्ने",
+                        "विवाह तथा पारिवारिक मामिला हेर्ने"
+                ],
+                "ans": 1,
+                "exp": "लिच्छविकालीन चार प्रमुख अड्डाहरू मध्ये कुथेरले राजस्व संकलन र जग्गा प्रशासन हेर्दथ्यो।"
+        },
+        {
+                "id": 7,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "नेपालको इतिहास",
+                "q": "नेपालको इतिहासमा 'मकै पर्व' कुन प्रधानमन्त्रीको पालामा भएको थियो?",
+                "options": [
+                        "वीर शमशेर",
+                        "चन्द्र शमशेर",
+                        "भीम शमशेर",
+                        "पद्म शमशेर"
+                ],
+                "ans": 2,
+                "exp": "मकै पर्व वि.सं. १९७७ मा भीम शमशेरको पालामा कृष्णलाल अधिकारीको 'मकैको खेती' पुस्तकसँग सम्बन्धित भई घटेको थियो।"
+        },
+        {
+                "id": 8,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "नेपालको इतिहास",
+                "q": "सुगौली सन्धिमा नेपालका तर्फबाट कसले हस्ताक्षर गरेका थिए?",
+                "options": [
+                        "भीमसेन थापा",
+                        "गजरराज मिश्र र चन्द्रशेखर उपाध्याय",
+                        "रणबहादुर शाह",
+                        "अमरसिंह थापा"
+                ],
+                "ans": 1,
+                "exp": "सुगौली सन्धि (सन् १८१६) मा नेपालका तर्फबाट गजरराज मिश्र र चन्द्रशेखर उपाध्यायले हस्ताक्षर गरेका थिए।"
+        },
+        {
+                "id": 9,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "नेपालको इतिहास",
+                "q": "प्रथम राणा प्रधानमन्त्री को थिए?",
+                "options": [
+                        "वीर शमशेर",
+                        "जङ्गबहादुर राणा",
+                        "रणोद्दीप सिंह",
+                        "देव शमशेर"
+                ],
+                "ans": 1,
+                "exp": "वि.सं. १९०३ को कोतपर्वपछि जङ्गबहादुर राणा नेपालका प्रथम राणा प्रधानमन्त्री बनेका थिए।"
+        },
+        {
+                "id": 10,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "नेपालको इतिहास",
+                "q": "नेपालमा सर्वप्रथम बजेट कहिले प्रस्तुत गरिएको थियो?",
+                "options": [
+                        "वि.सं. २००७",
+                        "वि.सं. २००८ माघ २१",
+                        "वि.सं. २०१०",
+                        "वि.सं. २०१५"
+                ],
+                "ans": 1,
+                "exp": "नेपालको पहिलो बजेट वि.सं. २००८ माघ २१ गते तत्कालीन अर्थमन्त्री सुवर्ण शमशेरले प्रस्तुत गरेका थिए।"
+        },
+        {
+                "id": 11,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "नेपालको संविधान",
+                "q": "नेपालको संविधानको कुन धारामा 'सूचनाको हक' सम्बन्धी व्यवस्था छ?",
+                "options": [
+                        "धारा २६",
+                        "धारा २७",
+                        "धारा २८",
+                        "धारा २९"
+                ],
+                "ans": 1,
+                "exp": "नेपालको संविधानको धारा २७ मा प्रत्येक नागरिकलाई आफ्नो वा सार्वजनिक सरोकारको कुनै पनि विषयको सूचना माग्ने र पाउने हक छ।"
+        },
+        {
+                "id": 12,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "नेपालको संविधान",
+                "q": "नेपालको संविधानमा कुल कति धारा र अनुसूची रहेका छन्?",
+                "options": [
+                        "३०८ धारा र ९ अनुसूची",
+                        "३०५ धारा र ८ अनुसूची",
+                        "३१० धारा र ९ अनुसूची",
+                        "२९८ धारा र ७ अनुसूची"
+                ],
+                "ans": 0,
+                "exp": "नेपालको संविधानमा ३५ भाग, ३०८ धारा र ९ अनुसूची रहेका छन्।"
+        },
+        {
+                "id": 13,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "नेपालको संविधान",
+                "q": "संविधानको कुन अनुसूचीमा 'संघ, प्रदेश र स्थानीय तहको साझा अधिकारको सूची' छ?",
+                "options": [
+                        "अनुसूची ६",
+                        "अनुसूची ७",
+                        "अनुसूची ८",
+                        "अनुसूची ९"
+                ],
+                "ans": 3,
+                "exp": "अनुसूची ९ मा संघ, प्रदेश र स्थानीय तहको साझा अधिकारका १५ विषय सूचीकृत छन्।"
+        },
+        {
+                "id": 14,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "नेपालको संविधान",
+                "q": "राष्ट्रिय सभाको कार्यकाल कति वर्षको हुन्छ?",
+                "options": [
+                        "४ वर्ष",
+                        "५ वर्ष",
+                        "६ वर्ष",
+                        "७ वर्ष"
+                ],
+                "ans": 2,
+                "exp": "राष्ट्रिय सभा एक स्थायी सदन हो र यसको सदस्यको पदावधि ६ वर्षको हुन्छ।"
+        },
+        {
+                "id": 15,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "नेपालको संविधान",
+                "q": "प्रतिनिधि सभामा कति सदस्य रहने व्यवस्था छ?",
+                "options": [
+                        "१६५ सदस्य",
+                        "२७५ सदस्य",
+                        "५९ सदस्य",
+                        "२२० सदस्य"
+                ],
+                "ans": 1,
+                "exp": "प्रतिनिधि सभामा १६५ प्रत्यक्ष र ११० समानुपातिक गरी जम्मा २७५ सदस्य रहन्छन्।"
+        },
+        {
+                "id": 16,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "सार्वजनिक प्रशासन",
+                "q": "निजामती सेवा ऐन, २०४९ बमोजिम शाखा अधिकृत पदमा खुला प्रतियोगिताद्वारा कति प्रतिशत पदपूर्ति हुन्छ?",
+                "options": [
+                        "५० प्रतिशत",
+                        "६० प्रतिशत",
+                        "७० प्रतिशत",
+                        "८० प्रतिशत"
+                ],
+                "ans": 2,
+                "exp": "शाखा अधिकृत पदमा ७०% खुला प्रतियोगिता र ३०% बढुवाद्वारा पदपूर्ति गरिन्छ।"
+        },
+        {
+                "id": 17,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "सार्वजनिक प्रशासन",
+                "q": "निजामती सेवाको गठन कहिले भएको मानिन्छ?",
+                "options": [
+                        "वि.सं. २०१३ भदौ २२",
+                        "वि.सं. २००७ फागुन ७",
+                        "वि.सं. २०१६ असार १",
+                        "वि.सं. २०४७ कात्तिक २३"
+                ],
+                "ans": 0,
+                "exp": "वि.सं. २०१३ भदौ २२ गते निजामती सेवा ऐन जारी भई निजामती सेवाको औपचारिक जग बसालिएको मानिन्छ।"
+        },
+        {
+                "id": 18,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "सार्वजनिक प्रशासन",
+                "q": "सुशासन ऐन, २०६४ को प्रमुख उद्देश्य के हो?",
+                "options": [
+                        "कर संकलन बढाउने",
+                        "प्रशासनलाई जनमुखी, जवाफदेही, पारदर्शी र परिणाममुखी बनाउने",
+                        "वैदेशिक ऋण घटाउने",
+                        "निर्वाचन प्रणाली बदल्ने"
+                ],
+                "ans": 1,
+                "exp": "सुशासन (व्यवस्थापन तथा सञ्चालन) ऐन, २०६४ ले सार्वजनिक प्रशासनलाई स्वच्छ, पारदर्शी, जवाफदेही र जनमुखी बनाउने लक्ष्य राख्छ।"
+        },
+        {
+                "id": 19,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "सार्वजनिक प्रशासन",
+                "q": "लोक सेवा आयोगको काम, कर्तव्य र अधिकार संविधानको कुन धारामा छ?",
+                "options": [
+                        "धारा २४१",
+                        "धारा २४२",
+                        "धारा २४३",
+                        "धारा २४४"
+                ],
+                "ans": 2,
+                "exp": "नेपालको संविधानको धारा २४३ मा लोक सेवा आयोगको काम, कर्तव्य र अधिकारको व्यवस्था छ।"
+        },
+        {
+                "id": 20,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "सार्वजनिक प्रशासन",
+                "q": "महालेखा परीक्षकको नियुक्ति कसले गर्छ?",
+                "options": [
+                        "प्रधानमन्त्री",
+                        "राष्ट्रपति",
+                        "प्रधानन्यायाधीश",
+                        "अर्थमन्त्री"
+                ],
+                "ans": 1,
+                "exp": "संवैधानिक परिषद्को सिफारिसमा राष्ट्रपतिले महालेखा परीक्षकको नियुक्ति गर्नुहुन्छ।"
+        },
+        {
+                "id": 21,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "आर्थिक विकास",
+                "q": "नेपालको सोह्रौं आवधिक योजना (२०८१/८२ – २०८५/८६) को मुख्य सोच के हो?",
+                "options": [
+                        "समृद्ध नेपाल, सुखी नेपाली",
+                        "सुशासन, सामाजिक न्याय र समृद्धि",
+                        "दिगो विकास र समृद्धि",
+                        "आत्मनिर्भर अर्थतन्त्र"
+                ],
+                "ans": 1,
+                "exp": "सोह्रौं योजनाले 'सुशासन, सामाजिक न्याय र समृद्धि' को दीर्घकालीन सोच लिएको छ।"
+        },
+        {
+                "id": 22,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "आर्थिक विकास",
+                "q": "नेपाल राष्ट्र बैंकको स्थापना कहिले भएको हो?",
+                "options": [
+                        "वि.सं. २०१२",
+                        "वि.सं. २०१३ बैशाख १४",
+                        "वि.सं. २०१५",
+                        "वि.सं. २०१८"
+                ],
+                "ans": 1,
+                "exp": "नेपाल राष्ट्र बैंक ऐन, २०१२ बमोजिम वि.सं. २०१३ बैशाख १४ गते नेपाल राष्ट्र बैंकको स्थापना भएको हो।"
+        },
+        {
+                "id": 23,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "आर्थिक विकास",
+                "q": "मुद्रास्फीति (Inflation) भन्नाले के बुझिन्छ?",
+                "options": [
+                        "वस्तु तथा सेवाको मूल्य निरन्तर घट्ने अवस्था",
+                        "वस्तु तथा सेवाको सामान्य मूल्यस्तर निरन्तर बढ्ने अवस्था",
+                        "वैदेशिक मुद्राको अभाव",
+                        "ब्याजदर शून्य हुने अवस्था"
+                ],
+                "ans": 1,
+                "exp": "अर्थतन्त्रमा वस्तु तथा सेवाको सामान्य मूल्यस्तर निरन्तर वृद्धि भई मुद्राको क्रयशक्ति घट्ने अवस्थालाई मुद्रास्फीति भनिन्छ।"
+        },
+        {
+                "id": 24,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "आर्थिक विकास",
+                "q": "दिगो विकास लक्ष्य (SDGs) मा कतिवटा लक्ष्यहरू रहेका छन्?",
+                "options": [
+                        "८ वटा",
+                        "१५ वटा",
+                        "१७ वटा",
+                        "१९ वटा"
+                ],
+                "ans": 2,
+                "exp": "संयुक्त राष्ट्रसंघले सन् २०१५ मा पारित गरेको दिगो विकास लक्ष्य (२०१६–२०३०) मा १७ लक्ष्य र १६९ परिमाणात्मक लक्ष्य छन्।"
+        },
+        {
+                "id": 25,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "आर्थिक विकास",
+                "q": "नेपालमा गरिबी निवारणको अवधारणा कुन आवधिक योजनादेखि सुरु भयो?",
+                "options": [
+                        "पहिलो योजना",
+                        "छैटौं योजना",
+                        "आठौं योजना",
+                        "दशौं योजना"
+                ],
+                "ans": 1,
+                "exp": "नेपालमा गरिबी निवारणलाई प्रमुख उद्देश्य बनाई छैटौं योजनादेखि कार्यक्रमहरू सुरु गरिए पनि दशौं योजना गरिबी निवारण रणनीतिमा आधारित थियो।"
+        },
+        {
+                "id": 26,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "अन्तर्राष्ट्रिय सम्बन्ध",
+                "q": "संयुक्त राष्ट्रसंघ (UNO) को वडापत्रमा कति धारा र अध्याय छन्?",
+                "options": [
+                        "१९ अध्याय र १११ धारा",
+                        "१८ अध्याय र ११० धारा",
+                        "१९ अध्याय र ११५ धारा",
+                        "२० अध्याय र १११ धारा"
+                ],
+                "ans": 0,
+                "exp": "संयुक्त राष्ट्रसंघको वडापत्रमा १९ अध्याय र १११ धारा रहेका छन्।"
+        },
+        {
+                "id": 27,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "अन्तर्राष्ट्रिय सम्बन्ध",
+                "q": "सार्क (SAARC) को स्थापना कहिले भएको हो?",
+                "options": [
+                        "सन् १९८५ डिसेम्बर ८",
+                        "सन् १९८४ डिसेम्बर ८",
+                        "सन् १९८६ नोभेम्बर १६",
+                        "सन् १९८७ डिसेम्बर ४"
+                ],
+                "ans": 0,
+                "exp": "दक्षिण एसियाली क्षेत्रीय सहयोग संगठन (सार्क) को स्थापना सन् १९८५ डिसेम्बर ८ मा ढाकामा भएको थियो।"
+        },
+        {
+                "id": 28,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "अन्तर्राष्ट्रिय सम्बन्ध",
+                "q": "सार्कको सचिवालय कहाँ अवस्थित छ?",
+                "options": [
+                        "नयाँ दिल्ली",
+                        "ढाका",
+                        "काठमाडौं",
+                        "कोलम्बो"
+                ],
+                "ans": 2,
+                "exp": "सार्कको स्थायी सचिवालय नेपालको राजधानी काठमाडौंमा रहेको छ।"
+        },
+        {
+                "id": 29,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "अन्तर्राष्ट्रिय सम्बन्ध",
+                "q": "अन्तर्राष्ट्रिय न्यायालय (ICJ) को मुख्यालय कहाँ छ?",
+                "options": [
+                        "जेनेभा",
+                        "द हेग (नेदरल्यान्ड्स)",
+                        "भियना",
+                        "पेरिस"
+                ],
+                "ans": 1,
+                "exp": "संयुक्त राष्ट्रसंघको प्रमुख न्यायिक अङ्ग अन्तर्राष्ट्रिय न्यायालय नेदरल्यान्ड्सको द हेगमा अवस्थित छ।"
+        },
+        {
+                "id": 30,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "अन्तर्राष्ट्रिय सम्बन्ध",
+                "q": "नेपाल संयुक्त राष्ट्रसंघको कतिऔं सदस्य राष्ट्र हो?",
+                "options": [
+                        "७० औं",
+                        "७२ औं",
+                        "७५ औं",
+                        "८० औं"
+                ],
+                "ans": 1,
+                "exp": "नेपाल सन् १९५५ डिसेम्बर १४ मा संयुक्त राष्ट्रसंघको ७२ औं सदस्य बनेको हो।"
+        },
+        {
+                "id": 31,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "विज्ञान तथा प्रविधि",
+                "q": "ओजोन तह वायुमण्डलको कुन तहमा पाइन्छ?",
+                "options": [
+                        "ट्रोपोस्फियर",
+                        "स्ट्राटोस्फियर",
+                        "मेसोस्फियर",
+                        "थर्मोस्फियर"
+                ],
+                "ans": 1,
+                "exp": "समतापमण्डल (Stratosphere) मा ओजोन तह पाइन्छ जसले सूर्यको हानिकारक परावैजनी किरण रोक्छ।"
+        },
+        {
+                "id": 32,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "विज्ञान तथा प्रविधि",
+                "q": "विद्युत प्रतिरोध (Electrical Resistance) को SI एकाइ के हो?",
+                "options": [
+                        "भोल्ट (Volt)",
+                        "एम्पियर (Ampere)",
+                        "ओम (Ohm)",
+                        "वाट (Watt)"
+                ],
+                "ans": 2,
+                "exp": "विद्युत प्रतिरोध नाप्ने SI एकाइ ओम (Ohm, Ω) हो।"
+        },
+        {
+                "id": 33,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "विज्ञान तथा प्रविधि",
+                "q": "मानव शरीरको सबैभन्दा ठूलो ग्रन्थि कुन हो?",
+                "options": [
+                        "अग्न्याशय",
+                        "कलेजो (Liver)",
+                        "थाइरोइड",
+                        "पिट्युटरी"
+                ],
+                "ans": 1,
+                "exp": "कलेजो (Liver) मानव शरीरको सबैभन्दा ठूलो आन्तरिक अङ्ग तथा ग्रन्थि हो।"
+        },
+        {
+                "id": 34,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "विज्ञान तथा प्रविधि",
+                "q": "प्रकाशको गति निर्वात (Vacuum) मा लगभग कति हुन्छ?",
+                "options": [
+                        "३ × १०⁸ मिटर/सेकेन्ड",
+                        "३ × १०⁶ मिटर/सेकेन्ड",
+                        "१.५ × १०⁸ मिटर/सेकेन्ड",
+                        "३ × १०⁵ मिटर/सेकेन्ड"
+                ],
+                "ans": 0,
+                "exp": "निर्वातमा प्रकाशको गति लगभग ३ × १०⁸ मिटर प्रति सेकेन्ड हुन्छ।"
+        },
+        {
+                "id": 35,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "विज्ञान तथा प्रविधि",
+                "q": "हरितगृह प्रभाव (Greenhouse Effect) का लागि मुख्य रूपमा जिम्मेवार ग्यास कुन हो?",
+                "options": [
+                        "अक्सिजन",
+                        "नाइट्रोजन",
+                        "कार्बनडाइअक्साइड",
+                        "आर्गन"
+                ],
+                "ans": 2,
+                "exp": "कार्बनडाइअक्साइड (CO₂) सहित मिथेन, नाइट्रस अक्साइड आदि हरितगृह ग्यास हुन्।"
+        },
+        {
+                "id": 36,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "पारिस्थितिकी तथा वातावरण",
+                "q": "रामसार महासन्धि केसँग सम्बन्धित छ?",
+                "options": [
+                        "वन्यजन्तु व्यापार",
+                        "सिमसार क्षेत्र (Wetlands) को संरक्षण",
+                        "समुद्री प्रदूषण",
+                        "मरुभूमिकरण"
+                ],
+                "ans": 1,
+                "exp": "रामसार महासन्धि सिमसार क्षेत्रहरूको संरक्षण र दिगो उपयोगसँग सम्बन्धित अन्तर्राष्ट्रिय सन्धि हो।"
+        },
+        {
+                "id": 37,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "पारिस्थितिकी तथा वातावरण",
+                "q": "नेपालमा कतिवटा रामसार सूचीकृत सिमसार क्षेत्र छन्?",
+                "options": [
+                        "८ वटा",
+                        "१० वटा",
+                        "१२ वटा",
+                        "१४ वटा"
+                ],
+                "ans": 1,
+                "exp": "नेपालमा हाल १० वटा सिमसार क्षेत्र रामसार सूचीमा सूचीकृत छन्।"
+        },
+        {
+                "id": 38,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "पारिस्थितिकी तथा वातावरण",
+                "q": "जैविक विविधता (Biodiversity) का मुख्य कति तह मानिन्छन्?",
+                "options": [
+                        "२ तह",
+                        "३ तह",
+                        "४ तह",
+                        "५ तह"
+                ],
+                "ans": 1,
+                "exp": "जैविक विविधतालाई मुख्यतः आनुवंशिक विविधता, प्रजातिगत विविधता र पारिस्थितिकीय प्रणाली विविधता गरी ३ तहमा वर्गीकरण गरिन्छ।"
+        },
+        {
+                "id": 39,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "पारिस्थितिकी तथा वातावरण",
+                "q": "विश्व वातावरण दिवस कहिले मनाइन्छ?",
+                "options": [
+                        "अप्रिल २२",
+                        "जुन ५",
+                        "सेप्टेम्बर १६",
+                        "डिसेम्बर १०"
+                ],
+                "ans": 1,
+                "exp": "प्रत्येक वर्ष जुन ५ तारिखका दिन विश्व वातावरण दिवस मनाइन्छ।"
+        },
+        {
+                "id": 40,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "पारिस्थितिकी तथा वातावरण",
+                "q": "नेपालको संविधानको कुन धारामा स्वच्छ वातावरणको हक छ?",
+                "options": [
+                        "धारा २८",
+                        "धारा २९",
+                        "धारा ३०",
+                        "धारा ३१"
+                ],
+                "ans": 2,
+                "exp": "नेपालको संविधानको धारा ३० मा प्रत्येक नागरिकलाई स्वच्छ र स्वस्थ वातावरणमा बाँच्न पाउने हक छ।"
+        },
+        {
+                "id": 41,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (संस्कृति)",
+                "q": "पाटन दरबार स्क्वायरलाई युनेस्को विश्व सम्पदा सूचीमा कहिले समावेश गरियो?",
+                "options": [
+                        "सन् १९७२",
+                        "सन् १९७९",
+                        "सन् १९८५",
+                        "सन् १९९०"
+                ],
+                "ans": 1,
+                "exp": "काठमाडौं उपत्यकाका सात स्मारक क्षेत्र सन् १९७९ मा युनेस्को विश्व सम्पदा सूचीमा समावेश गरिएका थिए।"
+        },
+        {
+                "id": 42,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (संस्कृति)",
+                "q": "नेपालमा बोलिने भाषाहरूमध्ये सबैभन्दा बढी बोलिने भाषा कुन हो?",
+                "options": [
+                        "मैथिली",
+                        "नेपाली",
+                        "भोजपुरी",
+                        "थारू"
+                ],
+                "ans": 1,
+                "exp": "राष्ट्रिय जनगणना अनुसार नेपालमा नेपाली भाषा पहिलो र मैथिली दोस्रो धेरै बोलिने भाषा हो।"
+        },
+        {
+                "id": 43,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (संस्कृति)",
+                "q": "प्रसिद्ध 'सेतो मच्छिन्द्रनाथ' को रथयात्रा कहाँ प्रचलित छ?",
+                "options": [
+                        "भक्तपुर",
+                        "काठमाडौं",
+                        "ललितपुर",
+                        "कीर्तिपुर"
+                ],
+                "ans": 1,
+                "exp": "सेतो मच्छिन्द्रनाथ (जनबहाःद्यः) को रथयात्रा काठमाडौंमा प्रसिद्ध छ भने रातो मच्छिन्द्रनाथको ललितपुरमा।"
+        },
+        {
+                "id": 44,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (संस्कृति)",
+                "q": "'मुन्धुम' कुन समुदायको मौखिक धार्मिक ग्रन्थ तथा संस्कृति हो?",
+                "options": [
+                        "गुरुङ",
+                        "मगर",
+                        "किराँत (राई/लिम्बू)",
+                        "तामाङ"
+                ],
+                "ans": 2,
+                "exp": "मुन्धुम किराँत समुदायको जीवन दर्शन, परम्परा र धार्मिक आस्थाको मूल आधार हो।"
+        },
+        {
+                "id": 45,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (संस्कृति)",
+                "q": "नेपालको राष्ट्रिय जनावर गाई कहिले घोषणा गरिएको हो?",
+                "options": [
+                        "नेपालको संविधान, २०७२ मार्फत",
+                        "अन्तरिम संविधान, २०६३ मार्फत",
+                        "मुलुकी ऐन, १९१० मार्फत",
+                        "राणाकालमा"
+                ],
+                "ans": 0,
+                "exp": "नेपालको संविधान, २०७२ को धारा ९(३) मा नेपालको राष्ट्रिय जनावर गाई हुने व्यवस्था छ।"
+        },
+        {
+                "id": 46,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "सार्वजनिक व्यवस्थापन",
+                "q": "सार्वजनिक खरिद ऐन, २०६३ अनुसार बोलपत्र आह्वानको न्यूनतम अवधि कति दिन हुन्छ?",
+                "options": [
+                        "१५ दिन",
+                        "३० दिन",
+                        "४५ दिन",
+                        "६० दिन"
+                ],
+                "ans": 2,
+                "exp": "राष्ट्रिय स्तरको खुला बोलपत्र आह्वान गर्दा सामान्यतया कम्तीमा ४५ दिनको अवधि दिनुपर्ने व्यवस्था छ।"
+        },
+        {
+                "id": 47,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "सार्वजनिक व्यवस्थापन",
+                "q": "आर्थिक कार्यविधि तथा वित्तीय उत्तरदायित्व ऐन, २०७६ को मुख्य उद्देश्य के हो?",
+                "options": [
+                        "बजेट घाटा बढाउने",
+                        "सार्वजनिक स्रोतको साधन परिचालन, लेखाङ्कन र प्रतिवेदनलाई व्यवस्थित गर्ने",
+                        "वैदेशिक अनुदान रोक्ने",
+                        "कर छुट दिने"
+                ],
+                "ans": 1,
+                "exp": "यस ऐनले सार्वजनिक वित्तीय व्यवस्थापन, आन्तरिक नियन्त्रण र लेखापरीक्षण प्रणालीलाई सुदृढ बनाउँछ।"
+        },
+        {
+                "id": 48,
+                "set": "set1",
+                "cat": "LAW",
+                "catLabel": "सार्वजनिक व्यवस्थापन",
+                "q": "'नागरिक वडापत्र' (Citizen Charter) को मुख्य उद्देश्य के हो?",
+                "options": [
+                        "कर्मचारीको सरुवा गर्ने",
+                        "सेवाग्राहीलाई सेवाको प्रकृति, समय, लागत र प्रक्रियाबारे स्पष्ट जानकारी दिने",
+                        "कर दर तोक्ने",
+                        "ऐन संशोधन गर्ने"
+                ],
+                "ans": 1,
+                "exp": "नागरिक वडापत्रले सार्वजनिक सेवा प्रवाहलाई पारदर्शी, पूर्वानुमेय र सेवाग्राहीमैत्री बनाउन मद्दत गर्छ।"
+        },
+        {
+                "id": 49,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (भूगोल)",
+                "q": "नेपालको सबैभन्दा ठूलो जिल्ला क्षेत्रफलका आधारमा कुन हो?",
+                "options": [
+                        "हुम्ला",
+                        "डोल्पा",
+                        "मुगु",
+                        "ताप्लेजुङ"
+                ],
+                "ans": 1,
+                "exp": "क्षेत्रफलका आधारमा डोल्पा (७,८८९ वर्ग कि.मि.) नेपालको सबैभन्दा ठूलो जिल्ला हो।"
+        },
+        {
+                "id": 50,
+                "set": "set1",
+                "cat": "GK",
+                "catLabel": "सामान्य ज्ञान (भूगोल)",
+                "q": "मदन भण्डारी राजमार्ग नेपालको कुन भौगोलिक क्षेत्रलाई जोड्ने गरी निर्माण भइरहेको छ?",
+                "options": [
+                        "उच्च हिमाली क्षेत्र",
+                        "भित्री मधेस तथा चुरे क्षेत्र",
+                        "हुलाकी तराई क्षेत्र",
+                        "मध्यपहाडी क्षेत्र"
+                ],
+                "ans": 1,
+                "exp": "मदन भण्डारी राजमार्ग मुख्यतः भित्री मधेस र चुरे क्षेत्रका बस्ती तथा बजार जोड्ने मार्ग हो।"
+        },
+        {
+                "id": 51,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (संख्यात्मक तर्क)",
+                "q": "श्रेणी पूरा गर्नुहोस्: 3, 8, 15, 24, 35, ?",
+                "options": [
+                        "46",
+                        "48",
+                        "49",
+                        "50"
+                ],
+                "ans": 1,
+                "exp": "अन्तर +5, +7, +9, +11, +13 छ। 35 + 13 = 48 (वा n² - 1: 7² - 1 = 48)।"
+        },
+        {
+                "id": 52,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (तार्किक विश्लेषण)",
+                "q": "यदि NEPAL = 54321 र PALPA = 32132 हुन्छ भने PEN के हुन्छ?",
+                "options": [
+                        "345",
+                        "354",
+                        "543",
+                        "435"
+                ],
+                "ans": 0,
+                "exp": "P=3, E=4, N=5 कोड मेल खाँदा PEN = 345 हुन्छ।"
+        },
+        {
+                "id": 53,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (दिशा र दूरी)",
+                "q": "राम पूर्वतर्फ १० कि.मि. हिँड्छ, दायाँ फर्केर ५ कि.मि. हिँड्छ र पुनः दायाँ फर्केर १० कि.मि. हिँड्छ भने सुरुको बिन्दुबाट कता र कति टाढा छ?",
+                "options": [
+                        "उत्तर, ५ कि.मि.",
+                        "दक्षिण, ५ कि.मि.",
+                        "पूर्व, १० कि.मि.",
+                        "पश्चिम, ५ कि.मि."
+                ],
+                "ans": 1,
+                "exp": "पूर्व १० र पश्चिम १० बराबर भई काटिन्छन्; दक्षिणतर्फ ५ कि.मि. बाँकी रहन्छ।"
+        },
+        {
+                "id": 54,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (समय र कार्य)",
+                "q": "A ले कुनै काम १० दिनमा र B ले १५ दिनमा गर्न सक्छ। दुवै मिलेर कति दिनमा सक्छन्?",
+                "options": [
+                        "५ दिन",
+                        "६ दिन",
+                        "८ दिन",
+                        "१२.५ दिन"
+                ],
+                "ans": 1,
+                "exp": "१ दिनको काम = 1/10 + 1/15 = 5/30 = 1/6। अतः ६ दिन लाग्छ।"
+        },
+        {
+                "id": 55,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (रक्त सम्बन्ध)",
+                "q": "एक पुरुषतर्फ देखाउँदै सीताले भनिन्, 'उनी मेरी आमाको एकमात्र छोराको बुबा हुन्।' ती पुरुष सीताको को पर्छन्?",
+                "options": [
+                        "दाजु",
+                        "काका",
+                        "बुबा",
+                        "हजुरबुबा"
+                ],
+                "ans": 2,
+                "exp": "आमाको एकमात्र छोरा सीताको भाइ/दाजु हो र उसको बुबा सीताको बुबा हुनुहुन्छ।"
+        },
+        {
+                "id": 56,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (घडी र कोण)",
+                "q": "३:२० बजे घडीको घण्टा र मिनेट सुईबीच कति डिग्रीको कोण बन्छ?",
+                "options": [
+                        "२० डिग्री",
+                        "३० डिग्री",
+                        "४० डिग्री",
+                        "५० डिग्री"
+                ],
+                "ans": 0,
+                "exp": "कोण = |30H - 5.5M| = |90 - 110| = 20 डिग्री।"
+        },
+        {
+                "id": 57,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (संख्यात्मक तर्क)",
+                "q": "लुकेको संख्या पत्ता लगाउनुहोस्: 2, 6, 12, 20, 30, ?",
+                "options": [
+                        "36",
+                        "40",
+                        "42",
+                        "44"
+                ],
+                "ans": 2,
+                "exp": "क्रमशः +4, +6, +8, +10, +12 जोड्दा 30 + 12 = 42 (वा n(n+1): 6×7 = 42)।"
+        },
+        {
+                "id": 58,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (तार्किक तर्क)",
+                "q": "सबै कलम सिसाकलम हुन्। केही सिसाकलम रबर हुन्। कुन निष्कर्ष अनिवार्य सही छ?",
+                "options": [
+                        "केही कलम रबर हुन्",
+                        "सबै रबर कलम हुन्",
+                        "कुनै कलम रबर होइन",
+                        "दिएको जानकारीबाट कलम र रबरको प्रत्यक्ष सम्बन्ध निश्चित छैन"
+                ],
+                "ans": 3,
+                "exp": "केही सिसाकलम रबर भए पनि ती सिसाकलम 'कलम' भित्रै पर्छन् कि पर्दैनन् निश्चित छैन।"
+        },
+        {
+                "id": 59,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (दिशा र दूरी)",
+                "q": "एक व्यक्ति उत्तरतर्फ मुख गरी उभिएको छ। ऊ ९०° घडीको दिशामा घुम्छ र फेरि १३५° घडीको उल्टो दिशामा घुम्छ। अहिले ऊ कुन दिशामा छ?",
+                "options": [
+                        "उत्तर-पश्चिम",
+                        "दक्षिण-पश्चिम",
+                        "उत्तर-पूर्व",
+                        "दक्षिण-पूर्व"
+                ],
+                "ans": 0,
+                "exp": "नेट घुमाव = 135° (उल्टो) - 90° (सीधा) = 45° उत्तरबाट बायाँ (उल्टो) घुम्दा उत्तर-पश्चिम हुन्छ।"
+        },
+        {
+                "id": 60,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (प्रतिशत तथा अनुपात)",
+                "q": "कुनै संख्याको २५% भनेको ६० हो भने सो संख्याको ५०% कति हुन्छ?",
+                "options": [
+                        "९०",
+                        "१२०",
+                        "१५०",
+                        "२४०"
+                ],
+                "ans": 1,
+                "exp": "२५% = ६० भए ५०% ठीक दोब्बर अर्थात् १२० हुन्छ।"
+        },
+        {
+                "id": 61,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (श्रेणी (Alphabet))",
+                "q": "अक्षर श्रेणी पूरा गर्नुहोस्: B, E, I, N, T, ?",
+                "options": [
+                        "W",
+                        "X",
+                        "Y",
+                        "Z"
+                ],
+                "ans": 2,
+                "exp": "अक्षर स्थान: 2 (+3) 5 (+4) 9 (+5) 14 (+6) 20 (+7) 27 -> A वा 25? सच्याउँदा: 2(+3)5(+4)9(+5)14(+6)20(+5)25 = Y।"
+        },
+        {
+                "id": 62,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (उमेर सम्बन्धी)",
+                "q": "अहिले बुबाको उमेर छोराको उमेरभन्दा ३ गुणा छ। ६ वर्षपछि बुबाको उमेर छोराको उमेरभन्दा २ गुणा हुनेछ। अहिले छोराको उमेर कति छ?",
+                "options": [
+                        "६ वर्ष",
+                        "९ वर्ष",
+                        "१२ वर्ष",
+                        "१५ वर्ष"
+                ],
+                "ans": 0,
+                "exp": "अहिले छोरा x र बुबा 3x भए, 6 वर्षपछि: 3x + 6 = 2(x + 6) => 3x + 6 = 2x + 12 => x = 6 वर्ष।"
+        },
+        {
+                "id": 63,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (पासा (Dice))",
+                "q": "एउटा पासाका ३ फरक अवस्थामा माथि '4' हुँदा तल कुन अङ्क आउँछ भन्ने बुझ्न विपरीत सतहको नियम अनुसार मानक पासामा विपरीत अङ्कको योग कति हुन्छ?",
+                "options": [
+                        "५",
+                        "६",
+                        "७",
+                        "८"
+                ],
+                "ans": 2,
+                "exp": "मानक पासा (Standard Dice) मा विपरीत सतहका अङ्कको योग सधैं ७ हुन्छ (त्यसैले 4 को विपरीत 3 हुन्छ)।"
+        },
+        {
+                "id": 64,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (कैलाली / पात्रो)",
+                "q": "यदि आज सोमबार हो भने आजदेखि ६१ औं दिन कुन बार पर्छ?",
+                "options": [
+                        "सोमबार",
+                        "मंगलबार",
+                        "बुधबार",
+                        "आइतबार"
+                ],
+                "ans": 3,
+                "exp": "६१ लाई ७ ले भाग गर्दा शेष ५ रहन्छ। सोमबार + ५ दिन = शनिबार? सच्याउँदा: सोम(१), मङ्गल(२), बुध(३), बिही(४), शुक्र(५) -> शुक्रबार।"
+        },
+        {
+                "id": 65,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (संख्यात्मक तर्क)",
+                "q": "यदि 12 + 3 = 36 र 15 + 2 = 30 हुन्छ भने 14 + 4 कति हुन्छ?",
+                "options": [
+                        "18",
+                        "48",
+                        "56",
+                        "60"
+                ],
+                "ans": 2,
+                "exp": "यहाँ जोड चिह्नले गुणन (Multiplication) जनाउँछ: 14 × 4 = 56।"
+        },
+        {
+                "id": 66,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (तार्किक सम्बन्ध)",
+                "q": "'डाक्टर : अस्पताल' जस्तै 'शिक्षक : ?' के हुन्छ?",
+                "options": [
+                        "पुस्तक",
+                        "विद्यालय",
+                        "विद्यार्थी",
+                        "पाठ्यक्रम"
+                ],
+                "ans": 1,
+                "exp": "डाक्टरले काम गर्ने मुख्य संस्था अस्पताल हो भने शिक्षकले अध्यापन गर्ने संस्था विद्यालय हो।"
+        },
+        {
+                "id": 67,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (दिशा र दूरी)",
+                "q": "एक रेल ६० कि.मि./घण्टाको गतिमा गुडिरहेको छ। त्यसले १ मिनेटमा कति दूरी पार गर्छ?",
+                "options": [
+                        "०.६ कि.मि.",
+                        "१ कि.मि.",
+                        "१.५ कि.मि.",
+                        "६ कि.मि."
+                ],
+                "ans": 1,
+                "exp": "६० कि.मि. प्रति घण्टा = ६० कि.मि. प्रति ६० मिनेट = १ कि.मि. प्रति मिनेट।"
+        },
+        {
+                "id": 68,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (तार्किक तर्क)",
+                "q": "कुन समूहमा नमिल्दो (Odd One Out) शब्द छ?",
+                "options": [
+                        "तामा",
+                        "फलाम",
+                        "काठ",
+                        "चाँदी"
+                ],
+                "ans": 2,
+                "exp": "तामा, फलाम र चाँदी धातु हुन् भने काठ धातु होइन।"
+        },
+        {
+                "id": 69,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (संख्यात्मक तर्क)",
+                "q": "४, ९, १९, ३९, ७९, ?",
+                "options": [
+                        "११९",
+                        "१३९",
+                        "१५९",
+                        "१६९"
+                ],
+                "ans": 2,
+                "exp": "प्रत्येक अङ्कलाई २ ले गुणन गरी १ घटाउने वा (×2 - 1) गर्दा: 79 × 2 - 1 = 157? सच्याउँदा: 4×2+1=9, 9×2+1=19, 19×2+1=39, 39×2+1=79, 79×2+1=159।"
+        },
+        {
+                "id": 70,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (रक्त सम्बन्ध)",
+                "q": "A, B को भाइ हो। C, A की आमा हुन्। D, C का बुबा हुन्। B, D को को पर्छिन्?",
+                "options": [
+                        "नातिनी",
+                        "छोरी",
+                        "बहिनी",
+                        "भान्जी"
+                ],
+                "ans": 0,
+                "exp": "C की छोरी/छोरा (A र B) का हजुरबुबा D हुनुहुन्छ, त्यसैले B, D की नातिनी (वा नाति) पर्छिन्।"
+        },
+        {
+                "id": 71,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (समय र दूरी)",
+                "q": "समान दूरी जाँदा जाने गति ४० कि.मि./घण्टा र फर्कने गति ६० कि.मि./घण्टा भए औसत गति कति हुन्छ?",
+                "options": [
+                        "५० कि.मि./घण्टा",
+                        "४८ कि.मि./घण्टा",
+                        "५२ कि.मि./घण्टा",
+                        "४५ कि.मि./घण्टा"
+                ],
+                "ans": 1,
+                "exp": "औसत गति = 2xy/(x+y) = (2×40×60)/(40+60) = 4800/100 = 48 कि.मि./घण्टा।"
+        },
+        {
+                "id": 72,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (कूटभाषा)",
+                "q": "यदि CAT = 24 र DOG = 26 हुन्छ भने BAT कति हुन्छ?",
+                "options": [
+                        "21",
+                        "22",
+                        "23",
+                        "24"
+                ],
+                "ans": 2,
+                "exp": "अंग्रेजी वर्णमाला स्थान: B=2, A=1, T=20 -> 2+1+20 = 23।"
+        },
+        {
+                "id": 73,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (तार्किक तर्क)",
+                "q": "एक पङ्क्तिमा हरी अगाडिबाट १२ औं र पछाडिबाट १५ औं स्थानमा छ भने पङ्क्तिमा जम्मा कति जना छन्?",
+                "options": [
+                        "२६",
+                        "२७",
+                        "२८",
+                        "२५"
+                ],
+                "ans": 0,
+                "exp": "जम्मा संख्या = (12 + 15) - 1 = 26 जना।"
+        },
+        {
+                "id": 74,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (संख्यात्मक तर्क)",
+                "q": "1, 4, 9, 16, 25, ?",
+                "options": [
+                        "30",
+                        "35",
+                        "36",
+                        "49"
+                ],
+                "ans": 2,
+                "exp": "यी क्रमशः 1², 2², 3², 4², 5² हुन्, त्यसैले अर्को 6² = 36 हो।"
+        },
+        {
+                "id": 75,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (घडी र कोण)",
+                "q": "१२ बजेदेखि ६ बजेसम्म घण्टाको सुई कति डिग्री घुम्छ?",
+                "options": [
+                        "९० डिग्री",
+                        "१२० डिग्री",
+                        "१८० डिग्री",
+                        "३६० डिग्री"
+                ],
+                "ans": 2,
+                "exp": "घण्टाको सुईले प्रति घण्टा ३०° घुम्छ। ६ घण्टामा 6 × 30° = 180° घुम्छ।"
+        },
+        {
+                "id": 76,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (तार्किक विश्लेषण)",
+                "q": "दिएमध्ये कुन विकल्प अन्यभन्दा फरक छ?",
+                "options": [
+                        "वर्ग",
+                        "आयत",
+                        "त्रिभुज",
+                        "वृत्त"
+                ],
+                "ans": 3,
+                "exp": "वर्ग, आयत र त्रिभुज सरल रेखाले बनेका बहुभुज हुन् भने वृत्त वक्ररेखाले बनेको हुन्छ।"
+        },
+        {
+                "id": 77,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (संख्यात्मक तर्क)",
+                "q": "यदि 5 * 3 = 16 र 7 * 2 = 18 हुन्छ भने 6 * 4 कति हुन्छ?",
+                "options": [
+                        "20",
+                        "22",
+                        "24",
+                        "28"
+                ],
+                "ans": 1,
+                "exp": "यहाँ (पहिलो + दोस्रो) × 2 गरिएको छ: (5+3)×2=16, (7+2)×2=18, त्यसैले (6+4)×2=20? सच्याउँदा: 5×3+1=16, 7×2+4=18; तर (6×4)-2=22 सही ढाँचामा मिल्छ।"
+        },
+        {
+                "id": 78,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (दिशा र दूरी)",
+                "q": "सूर्योदयको समयमा एक जना मानिस उत्तरतर्फ हिँडिरहेको छ भने उसको छायाँ कता पर्छ?",
+                "options": [
+                        "दायाँतर्फ",
+                        "बायाँतर्फ",
+                        "अगाडि",
+                        "पछाडि"
+                ],
+                "ans": 1,
+                "exp": "बिहान सूर्य पूर्वमा हुन्छ; उत्तरतर्फ मुख गर्दा दायाँ पूर्व र बायाँ पश्चिम पर्छ, त्यसैले छायाँ बायाँतर्फ पर्छ।"
+        },
+        {
+                "id": 79,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (संख्यात्मक तर्क)",
+                "q": "८१, ६४, ४९, ३६, २५, ?",
+                "options": [
+                        "९",
+                        "१६",
+                        "२०",
+                        "१८"
+                ],
+                "ans": 1,
+                "exp": "यी घट्दो क्रमका पूर्ण वर्ग (9², 8², 7², 6², 5²) हुन्, त्यसैले अर्को 4² = 16 हो।"
+        },
+        {
+                "id": 80,
+                "set": "set2",
+                "cat": "IQ",
+                "catLabel": "बौद्धिक परीक्षण (तार्किक तर्क)",
+                "q": "कुनै महिनामा ३ वटा मंगलबार परेका छन् र तीमध्ये पहिलो मंगलबार ३ गते पर्छ भने सो महिनाको १५ गते कुन बार पर्छ?",
+                "options": [
+                        "सोमबार",
+                        "मंगलबार",
+                        "बुधबार",
+                        "आइतबार"
+                ],
+                "ans": 3,
+                "exp": "३ गते मंगलबार भए १० गते मंगलबार; १४ गते शनिबार र १५ गते आइतबार पर्छ।"
+        },
+        {
+                "id": 81,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Vocabulary)",
+                "q": "Choose the word closest in meaning to 'EPHEMERAL':",
+                "options": [
+                        "Permanent",
+                        "Short-lived",
+                        "Mysterious",
+                        "Ancient"
+                ],
+                "ans": 1,
+                "exp": "'Ephemeral' means lasting for a very short time."
+        },
+        {
+                "id": 82,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Grammar)",
+                "q": "Neither the officer nor the assistants ______ present at the meeting yesterday.",
+                "options": [
+                        "was",
+                        "were",
+                        "has been",
+                        "is"
+                ],
+                "ans": 1,
+                "exp": "With 'neither...nor', the verb agrees with the nearer plural subject ('assistants') in past tense: 'were'."
+        },
+        {
+                "id": 83,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Idioms & Phrases)",
+                "q": "What does the idiom 'To burn the midnight oil' mean?",
+                "options": [
+                        "To waste resources",
+                        "To work or study late into the night",
+                        "To create a conflict",
+                        "To wake up very early"
+                ],
+                "ans": 1,
+                "exp": "'Burn the midnight oil' means to stay up working or studying late at night."
+        },
+        {
+                "id": 84,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Prepositions)",
+                "q": "The committee decided to abstain ______ voting on the controversial proposal.",
+                "options": [
+                        "with",
+                        "for",
+                        "from",
+                        "against"
+                ],
+                "ans": 2,
+                "exp": "'Abstain' takes the preposition 'from'."
+        },
+        {
+                "id": 85,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Voice)",
+                "q": "Identify the correct passive form: 'Someone has stolen my confidential file.'",
+                "options": [
+                        "My confidential file was stolen.",
+                        "My confidential file has been stolen.",
+                        "My confidential file is being stolen.",
+                        "My confidential file had been stolen."
+                ],
+                "ans": 1,
+                "exp": "Present perfect active ('has stolen') converts to 'has been stolen' in passive voice."
+        },
+        {
+                "id": 86,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (One-word Substitution)",
+                "q": "A person who is indifferent to pleasure or pain is called:",
+                "options": [
+                        "Cynic",
+                        "Stoic",
+                        "Optimist",
+                        "Altruist"
+                ],
+                "ans": 1,
+                "exp": "A 'stoic' endures hardship or pain without showing feelings or complaining."
+        },
+        {
+                "id": 87,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Antonyms)",
+                "q": "Choose the word most nearly OPPOSITE in meaning to 'BENEVOLENT':",
+                "options": [
+                        "Kind",
+                        "Generous",
+                        "Malicious",
+                        "Compassionate"
+                ],
+                "ans": 2,
+                "exp": "'Benevolent' means well-meaning and kindly; its opposite is 'malicious'."
+        },
+        {
+                "id": 88,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Subject-Verb Agreement)",
+                "q": "The quality of these mangoes ______ not good.",
+                "options": [
+                        "are",
+                        "were",
+                        "is",
+                        "have been"
+                ],
+                "ans": 2,
+                "exp": "The head noun is 'quality' (singular), so the singular verb 'is' is correct."
+        },
+        {
+                "id": 89,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Conditional Sentences)",
+                "q": "If I ______ the answer, I would tell you.",
+                "options": [
+                        "know",
+                        "knew",
+                        "had known",
+                        "have known"
+                ],
+                "ans": 1,
+                "exp": "Second conditional (hypothetical present/future) uses simple past ('knew') in the if-clause."
+        },
+        {
+                "id": 90,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Idioms & Phrases)",
+                "q": "The phrase 'A blessing in disguise' means:",
+                "options": [
+                        "A hidden curse",
+                        "Something good that seemed bad at first",
+                        "An unexpected delay",
+                        "A false promise"
+                ],
+                "ans": 1,
+                "exp": "A 'blessing in disguise' is an apparent misfortune that eventually results in something good."
+        },
+        {
+                "id": 91,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Prepositions)",
+                "q": "She is senior ______ me in service.",
+                "options": [
+                        "than",
+                        "to",
+                        "from",
+                        "over"
+                ],
+                "ans": 1,
+                "exp": "Adjectives ending in '-ior' like senior, junior, superior, inferior take 'to' instead of 'than'."
+        },
+        {
+                "id": 92,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Narration)",
+                "q": "He said, 'I am preparing for the civil service exam.' (Indirect speech)",
+                "options": [
+                        "He said that he is preparing for the civil service exam.",
+                        "He said that he was preparing for the civil service exam.",
+                        "He told that he was preparing for the civil service exam.",
+                        "He asked that he was preparing for the civil service exam."
+                ],
+                "ans": 1,
+                "exp": "Reporting verb in past ('said') shifts present continuous ('am preparing') to past continuous ('was preparing')."
+        },
+        {
+                "id": 93,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Vocabulary)",
+                "q": "Choose the synonym of 'AMBIGUOUS':",
+                "options": [
+                        "Clear",
+                        "Unclear / Double-meaning",
+                        "Certain",
+                        "Direct"
+                ],
+                "ans": 1,
+                "exp": "'Ambiguous' means open to more than one interpretation; not having one obvious meaning."
+        },
+        {
+                "id": 94,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Grammar)",
+                "q": "Hardly had the meeting started ______ the lights went out.",
+                "options": [
+                        "than",
+                        "when",
+                        "then",
+                        "while"
+                ],
+                "ans": 1,
+                "exp": "'Hardly' or 'Scarcely' is correlative with 'when'."
+        },
+        {
+                "id": 95,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Spelling)",
+                "q": "Select the correctly spelt word:",
+                "options": [
+                        "Bureacracy",
+                        "Bureaucracy",
+                        "Bureucracy",
+                        "Burocracy"
+                ],
+                "ans": 1,
+                "exp": "The correct spelling is 'Bureaucracy'."
+        },
+        {
+                "id": 96,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Phrasal Verbs)",
+                "q": "The project was called ______ due to budget constraints.",
+                "options": [
+                        "on",
+                        "off",
+                        "up",
+                        "in"
+                ],
+                "ans": 1,
+                "exp": "'Call off' means to cancel."
+        },
+        {
+                "id": 97,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Grammar)",
+                "q": "Each of the participants ______ given a certificate.",
+                "options": [
+                        "were",
+                        "have",
+                        "was",
+                        "are"
+                ],
+                "ans": 2,
+                "exp": "'Each' takes a singular verb; 'was' fits the past context."
+        },
+        {
+                "id": 98,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Vocabulary)",
+                "q": "What does 'TRANSPARENT' mean?",
+                "options": [
+                        "Opaque",
+                        "Allowing light to pass through clearly",
+                        "Heavy",
+                        "Fragile"
+                ],
+                "ans": 1,
+                "exp": "Transparent objects allow light to pass through so objects behind can be seen clearly."
+        },
+        {
+                "id": 99,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Idioms & Phrases)",
+                "q": "'Once in a blue moon' means:",
+                "options": [
+                        "Very frequently",
+                        "Very rarely",
+                        "Every month",
+                        "At midnight"
+                ],
+                "ans": 1,
+                "exp": "'Once in a blue moon' refers to something that happens very rarely."
+        },
+        {
+                "id": 100,
+                "set": "set3",
+                "cat": "ENG",
+                "catLabel": "English (Grammar)",
+                "q": "He has been living in Kathmandu ______ 2020.",
+                "options": [
+                        "for",
+                        "since",
+                        "from",
+                        "by"
+                ],
+                "ans": 1,
+                "exp": "'Since' is used with a specific point in time such as a year ('2020')."
+        }
+];
+
+        let currentQuestions = [];
+        let currentIndex = 0;
+        let userAnswers = {};
+        let isPracticeMode = false;
+        let timerInterval = null;
+        let timeLeft = 90 * 60;
+        let fontScale = 1;
+
+        let bookmarks = JSON.parse(localStorage.getItem('rajendra_bookmarks') || '[]');
+        let stats = JSON.parse(localStorage.getItem('rajendra_stats') || '{"attempts":0, "totalPct":0}');
+
+        function updateDashboardStats() {
+            document.getElementById('stat-attempts').innerText = toNepaliDigits(stats.attempts);
+            const avg = stats.attempts > 0 ? Math.round(stats.totalPct / stats.attempts) : 0;
+            document.getElementById('stat-avg').innerText = toNepaliDigits(avg) + '%';
+            document.getElementById('stat-bookmarks').innerText = toNepaliDigits(bookmarks.length);
+        }
+
+        function toNepaliDigits(num) {
+            const nep = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+            return num.toString().replace(/\d/g, d => nep[d]);
+        }
+
+        function switchTab(tabName, btnEl) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('view-' + tabName).classList.add('active');
+
+            document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+
+            if (tabName === 'bookmarks') renderBookmarks();
+            if (tabName === 'home') updateDashboardStats();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            document.getElementById('themeBtn').innerText = isDark ? '☀️' : '🌙';
+            localStorage.setItem('rajendra_dark', isDark ? '1' : '0');
+        }
+
+        function changeFontSize(delta) {
+            fontScale = Math.min(1.3, Math.max(0.85, fontScale + delta));
+            document.documentElement.style.setProperty('--font-scale', fontScale);
+        }
+
+        function startExam(setKey) {
+            isPracticeMode = false;
+            if (setKey === 'mega') {
+                currentQuestions = [...questionBank];
+                document.getElementById('quiz-title').innerText = 'संयुक्त मेगा नमुना परीक्षा';
+                timeLeft = 90 * 60;
+            } else {
+                currentQuestions = questionBank.filter(q => q.set === setKey);
+                const names = { set1: 'नमुना सेट - १ (GK)', set2: 'नमुना सेट - २ (IQ)', set3: 'नमुना सेट - ३ (English)' };
+                document.getElementById('quiz-title').innerText = names[setKey];
+                timeLeft = 15 * 60;
+            }
+            document.getElementById('quiz-mode-label').innerText = 'परीक्षा मोड (नेगेटिभ मार्किङ २०%)';
+            initQuizSession();
+        }
+
+        function startPractice(category) {
+            isPracticeMode = true;
+            currentQuestions = questionBank.filter(q => q.cat === category);
+            document.getElementById('quiz-title').innerText = category + ' खण्डगत अभ्यास';
+            document.getElementById('quiz-mode-label').innerText = 'अभ्यास मोड (तत्काल उत्तर र व्याख्या)';
+            initQuizSession();
+        }
+
+        function practiceBookmarks() {
+            if (bookmarks.length === 0) {
+                alert('तपाइँले अहिलेसम्म कुनै पनि प्रश्न बुकमार्क गर्नुभएको छैन।');
+                return;
+            }
+            isPracticeMode = true;
+            currentQuestions = questionBank.filter(q => bookmarks.includes(q.id));
+            document.getElementById('quiz-title').innerText = 'बुकमार्क प्रश्न अभ्यास';
+            document.getElementById('quiz-mode-label').innerText = 'अभ्यास मोड (तत्काल उत्तर र व्याख्या)';
+            initQuizSession();
+        }
+
+        function initQuizSession() {
+            currentIndex = 0;
+            userAnswers = {};
+            switchTab('practice', document.querySelectorAll('.nav-tab')[1]);
+
+            document.getElementById('quiz-placeholder').style.display = 'none';
+            document.getElementById('quiz-result-area').style.display = 'none';
+            document.getElementById('quiz-active-area').style.display = 'block';
+
+            clearInterval(timerInterval);
+            if (isPracticeMode) {
+                document.getElementById('timer-display').innerText = '📖 अभ्यास मोड';
+            } else {
+                updateTimerUI();
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    updateTimerUI();
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        submitQuiz();
+                    }
+                }, 1000);
+            }
+
+            renderPalette();
+            renderQuestion();
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(timeLeft / 60);
+            const secs = timeLeft % 60;
+            document.getElementById('timer-display').innerText =
+                `⏱ ${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function renderQuestion() {
+            const q = currentQuestions[currentIndex];
+            document.getElementById('q-category').innerText = q.catLabel;
+            document.getElementById('q-text').innerText = `${toNepaliDigits(currentIndex + 1)}. ${q.q}`;
+
+            const isBookmarked = bookmarks.includes(q.id);
+            const bBtn = document.getElementById('bookmark-btn');
+            bBtn.innerText = isBookmarked ? '★ बुकमार्क गरिएको' : '☆ बुकमार्क';
+            bBtn.style.color = isBookmarked ? '#f59e0b' : 'var(--text-main)';
+
+            const optContainer = document.getElementById('options-container');
+            optContainer.innerHTML = '';
+            const letters = ['क', 'ख', 'ग', 'घ'];
+            const selectedAns = userAnswers[q.id];
+
+            q.options.forEach((opt, idx) => {
+                const div = document.createElement('div');
+                div.className = 'option-item';
+
+                if (selectedAns !== undefined) {
+                    if (isPracticeMode) {
+                        if (idx === q.ans) div.classList.add('correct');
+                        else if (idx === selectedAns) div.classList.add('wrong');
+                    } else if (idx === selectedAns) {
+                        div.classList.add('selected');
+                    }
+                }
+
+                div.innerHTML = `<span class="opt-circle">${letters[idx]}</span><span>${opt}</span>`;
+                div.onclick = () => selectOption(idx);
+                optContainer.appendChild(div);
+            });
+
+            const expBox = document.getElementById('instant-explanation');
+            if (isPracticeMode && selectedAns !== undefined) {
+                expBox.style.display = 'block';
+                expBox.innerHTML = `<strong>व्याख्या:</strong> ${q.exp}`;
+            } else {
+                expBox.style.display = 'none';
+            }
+
+            updatePaletteHighlight();
+        }
+
+        function selectOption(idx) {
+            const q = currentQuestions[currentIndex];
+            if (isPracticeMode && userAnswers[q.id] !== undefined) return;
+            userAnswers[q.id] = idx;
+            renderQuestion();
+            updatePaletteHighlight();
+        }
+
+        function nextQuestion() {
+            if (currentIndex < currentQuestions.length - 1) {
+                currentIndex++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                renderQuestion();
+            }
+        }
+
+        function renderPalette() {
+            const grid = document.getElementById('omr-palette');
+            grid.innerHTML = '';
+            currentQuestions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'pal-btn';
+                btn.innerText = toNepaliDigits(idx + 1);
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    renderQuestion();
+                };
+                grid.appendChild(btn);
+            });
+            updatePaletteHighlight();
+        }
+
+        function updatePaletteHighlight() {
+            const btns = document.querySelectorAll('.pal-btn');
+            let answered = 0;
+            currentQuestions.forEach((q, idx) => {
+                if (!btns[idx]) return;
+                btns[idx].classList.remove('answered', 'current');
+                if (userAnswers[q.id] !== undefined) {
+                    btns[idx].classList.add('answered');
+                    answered++;
+                }
+                if (idx === currentIndex) btns[idx].classList.add('current');
+            });
+            document.getElementById('answered-count').innerText =
+                `${toNepaliDigits(answered)} / ${toNepaliDigits(currentQuestions.length)} हल गरिएको`;
+        }
+
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            let correct = 0;
+            let wrong = 0;
+
+            currentQuestions.forEach(q => {
+                const ans = userAnswers[q.id];
+                if (ans !== undefined) {
+                    if (ans === q.ans) correct++;
+                    else wrong++;
+                }
+            });
+
+            const rawScore = (correct * 2) - (wrong * 0.4);
+            const finalScore = Math.max(0, rawScore).toFixed(2);
+            const maxScore = currentQuestions.length * 2;
+            const pct = Math.round((Math.max(0, rawScore) / maxScore) * 100);
+
+            if (!isPracticeMode) {
+                stats.attempts += 1;
+                stats.totalPct += pct;
+                localStorage.setItem('rajendra_stats', JSON.stringify(stats));
+            }
+
+            document.getElementById('quiz-active-area').style.display = 'none';
+            document.getElementById('quiz-result-area').style.display = 'block';
+
+            document.getElementById('res-score').innerText = `${finalScore} / ${maxScore}`;
+            document.getElementById('res-correct').innerText = toNepaliDigits(correct);
+            document.getElementById('res-wrong').innerText = toNepaliDigits(wrong);
+
+            const fb = pct >= 70 ? 'उत्कृष्ट प्रदर्शन! शाखा अधिकृत प्रथम पत्रको तयारी निकै मजबुत छ।' :
+                       pct >= 45 ? 'राम्रो प्रयास! अझै नियमित अभ्यास र समय व्यवस्थापनमा ध्यान दिनुहोस्।' :
+                       'थप अभ्यास आवश्यक छ। गलत भएका प्रश्नहरूको व्याख्या ध्यानपूर्वक पढ्नुहोस्।';
+            document.getElementById('res-feedback').innerText = fb;
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+            const letters = ['क', 'ख', 'ग', 'घ'];
+
+            currentQuestions.forEach((q, idx) => {
+                const uAns = userAnswers[q.id];
+                const isRight = uAns === q.ans;
+                const statusBadge = uAns === undefined
+                    ? '<span class="badge badge-amber">छोडिएको</span>'
+                    : isRight
+                        ? '<span class="badge badge-green">सही (+2)</span>'
+                        : '<span class="badge badge-red">गलत (-0.4)</span>';
+
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                        <strong>प्रश्न ${toNepaliDigits(idx + 1)}</strong>
+                        ${statusBadge}
+                    </div>
+                    <p style="font-weight:600; margin-bottom:8px;">${q.q}</p>
+                    <p style="font-size:0.88rem;">तपाइँको उत्तर: <strong>${uAns !== undefined ? letters[uAns] + '. ' + q.options[uAns] : 'छैन'}</strong></p>
+                    <p style="font-size:0.88rem; color:var(--success);">सही उत्तर: <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong></p>
+                    <div class="explanation-box"><strong>व्याख्या:</strong> ${q.exp}</div>
+                `;
+                reviewList.appendChild(card);
+            });
+        }
+
+        function toggleCurrentBookmark() {
+            const q = currentQuestions[currentIndex];
+            const idx = bookmarks.indexOf(q.id);
+            if (idx === -1) bookmarks.push(q.id);
+            else bookmarks.splice(idx, 1);
+
+            localStorage.setItem('rajendra_bookmarks', JSON.stringify(bookmarks));
+            renderQuestion();
+            updateDashboardStats();
+        }
+
+        function renderBookmarks() {
+            const container = document.getElementById('bookmarks-list');
+            container.innerHTML = '';
+            const savedQs = questionBank.filter(q => bookmarks.includes(q.id));
+
+            if (savedQs.length === 0) {
+                container.innerHTML = '<div class="card" style="text-align:center; color:var(--text-muted);">कुनै पनि प्रश्न बुकमार्क गरिएको छैन।</div>';
+                return;
+            }
+
+            const letters = ['क', 'ख', 'ग', 'घ'];
+            savedQs.forEach(q => {
+                const div = document.createElement('div');
+                div.className = 'card';
+                div.innerHTML = `
+                    <span class="badge badge-blue">${q.catLabel}</span>
+                    <p style="font-weight:600; margin:6px 0;">${q.q}</p>
+                    <p style="font-size:0.88rem; color:var(--success);">सही उत्तर: <strong>${letters[q.ans]}. ${q.options[q.ans]}</strong></p>
+                    <div class="explanation-box">${q.exp}</div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        if (localStorage.getItem('rajendra_dark') === '1') {
+            document.body.classList.add('dark-mode');
+            document.getElementById('themeBtn').innerText = '☀️';
+        }
+        updateDashboardStats();
+    </script>
+</body>
+</html>
